@@ -11,6 +11,7 @@ systems, one finished piece at a time.
 ## Entries
 
 - [JOURNAL-001 — The Beginning, Orange Team Edition](JOURNAL-001.md) · 2026-12-19
+- [JOURNAL-002 — Replacing eval() with an Allowlist](JOURNAL-002.md) · 2026-12-19
 
 ## How this journal works
 
