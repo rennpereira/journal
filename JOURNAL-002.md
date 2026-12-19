@@ -17,6 +17,8 @@ Allowlisting stops code execution, but not resource abuse, so the parser also ha
 
 The code was generated with AI assistance, then reviewed and tested: 10 unit tests cover valid expressions, precedence, division by zero, code-execution attempts and resource limits. Code and tests live in `scripts/`.
 
+Honorable mention: prompt engineering proved to be a real differentiator here, but only because it was paired with domain knowledge. The prompt carried a security spec — allowlist, limits, attack cases, generic errors — and the review loop caught what the first version missed. Without knowing what to ask for and what to check, a prompt only produces faster output; with that knowledge, it becomes leverage.
+
 ## Errors and gaps
 
 - My first review probes found two inputs the parser accepted that a calculator does not need: comments (`1+2 # comment`) and underscores in numbers (`1_000+1`). Not code execution, but unnecessary surface. Fixed with a strict ASCII character allowlist checked before parsing.
