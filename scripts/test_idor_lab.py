@@ -1,3 +1,5 @@
+import http.client
+import threading
 import unittest
 from idor_lab import (
     AUDIT_LOG,
@@ -45,13 +47,6 @@ class TestIdorLab(unittest.TestCase):
         get_order_shielded("alice", 8)
         self.assertIn(("denied_or_missing", "alice", 8), AUDIT_LOG["alice"])
 
-
-if __name__ == "__main__":
-    unittest.main()
-
-
-import http.client
-import threading
 from http.server import HTTPServer
 from idor_lab import Handler
 
@@ -160,3 +155,7 @@ class TestHttpLayer(unittest.TestCase):
     def test_id_length_boundary(self):
         self.assertEqual(self._req("/shielded/orders/" + "9" * 18)[0], 404)
         self.assertEqual(self._req("/shielded/orders/" + "9" * 19)[0], 400)
+
+
+if __name__ == "__main__":
+    unittest.main()
